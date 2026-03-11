@@ -1,0 +1,14 @@
+p3
+*.d
+*.o
+*.s
+*.run
+*.out
+*.diff
+*.result
+*.err
+*.time
+all_tests
+all_results
+my_results
+my_submission

@@ -1,0 +1,94 @@
+    .data
+_h:
+ .quad 0
+_calc:
+ .quad 0
+format: .asciz "%ld\n"
+
+scanf_fmt: .asciz "%ld"
+
+
+    .text
+    .global main
+    .extern printf
+
+main:
+    push %rbp
+    mov %rsp, %rbp
+    lea .L_func0(%rip), %rax
+    lea _h(%rip), %rbx
+    mov %rax, (%rbx)
+
+    mov $0, %rax
+    mov %rax, %rdi
+    mov _h(%rip), %rax
+
+    sub $8, %rsp
+    push %rax
+    mov %rax, %rbx
+    pop %rax
+    add $8, %rsp
+    call *%rax
+    lea _calc(%rip), %rbx
+    mov %rax, (%rbx)
+
+    mov $0, %rax
+    leaveq
+    ret
+.L_func0:
+    push %rbp
+    mov %rsp, %rbp
+    push %rdi
+    mov $1, %rax
+    sub $8, %rsp
+    push %rax
+    xor %rax, %rax
+    sub $0x10, %rsp
+    mov %rsp, %rsi
+    lea scanf_fmt(%rip), %rdi
+    call scanf
+    mov (%rsp), %rax 
+    add $0x10, %rsp
+
+    mov %rax, %rbx
+    pop %rax
+    add $8, %rsp
+    mul %rbx
+    sub $8, %rsp
+    push %rax
+    mov $12, %rax
+    sub $8, %rsp
+    push %rax
+    xor %rax, %rax
+    sub $0x10, %rsp
+    mov %rsp, %rsi
+    lea scanf_fmt(%rip), %rdi
+    call scanf
+    mov (%rsp), %rax 
+    add $0x10, %rsp
+
+    mov %rax, %rbx
+    pop %rax
+    add $8, %rsp
+    test %rbx, %rbx
+    jz .divZero2
+    xor %rdx, %rdx
+    div %rbx
+  jmp .divZeroEnd2
+.divZero2:
+    mov $0, %rax
+    .divZeroEnd2:
+
+    mov %rax, %rbx
+    pop %rax
+    add $8, %rsp
+    add %rbx, %rax
+    lea format(%rip), %rdi
+    mov %rax, %rsi
+    xor %rax, %rax
+    call printf
+
+    mov $0, %rax
+    leaveq
+    ret
+    .section .note.GNU-stack

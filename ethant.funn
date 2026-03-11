@@ -1,0 +1,29 @@
+x = @
+y = @
+z = @
+
+//Operator Precedence
+print ((((x + y) * z) + ((y + z) * x) - ((z + x) * y)) * (x - y + z) / (x % (y + 1)) + (x & y | z ^ x + y - z)) 
+print (x * (y / (z + 1))), (((x % (y + 2)) - z) * (x + y * z)), (((x + y) << (z - x)) >> ((y << x) - (z >> y) + (x * z)))  
+print ((((x & y) | (z ^ x)) + (y - z)) & ((x | (y & z)) ^ (y - (z + x)))), (((x + y > z) == ((y - z < x) != (z * x >= y / (z + 1)))) && ((x % y) > (z | (x ^ y))))  
+print (((x && y) || z) & (((y | z) ^ (x && y)) | ((x && z) ^ (y && x)))), ((x | y) & z) ^ ((x ^ y) | z), ((x, y, z) + (y, z, x))   
+print ((((x && y) || z) & (((y | z) ^ (x && y)) | ((x && z) ^ (y && x)))) || (((x | y) & z) ^ ((x ^ y) | z)))  
+increment = fun { return it + x }
+print ((((x + y) * z) + ((y + z) * x) - ((z + x) * y)), 
+       (x - y + z) / (x % (y + 1)), 
+       (x & y | z ^ x + y - z), 
+       increment(5) + x * y - z)
+
+//Nested Precendence
+print fun { return it + @ * (x + y) / z - (y % x) }(@) 
+
+//Tail Recursion
+f = fun {
+    if it {
+        return f(it - 1)
+    } else {
+        return 0
+    }
+}
+
+print f(1000000)
